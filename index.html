@@ -16,7 +16,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The Greenbean title screen: the GREENBEAN logo above the controls and the Start Game, Duel, Make Your Own Level and Design Your Bean buttons.">
+    <meta property="og:image:alt" content="Greenbean in hiking boots and a golden scarf, standing on a mossy log beside the game menu in a sunlit forest.">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -62,147 +62,210 @@
         }
 
         body {
-            width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            background: #000;
-            font-family: 'Courier New', monospace;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background: #06130f;
+            font-family: system-ui, sans-serif;
+            display: grid;
+            place-items: center;
+            color: #fff9de;
         }
 
         #gameContainer {
             position: relative;
-            width: 100%;
-            height: 100%;
-            max-width: 1200px;
-            max-height: 800px;
+            width: min(100vw, 150dvh, 1200px);
+            aspect-ratio: 3 / 2;
+            container-type: inline-size;
         }
 
         canvas {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border: 3px solid #0f0;
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
 
         #bgCanvas {
-            z-index: 1;
+            background: url('forest/woods.webp') left center / auto 100% no-repeat;
+            filter: blur(2px) brightness(.6);
         }
 
-        #gameCanvas {
-            z-index: 2;
-        }
+        #bgCanvas.animated { filter: blur(2px); }
+
+        #gameCanvas { z-index: 2; }
 
         #ui {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            top: 2cqw;
+            left: 2cqw;
             z-index: 3;
-            color: #0f0;
-            font-size: 20px;
-            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+            padding: 1cqw 1.5cqw;
+            background: #041912d9;
+            border: 1px solid #f7ebaf44;
+            border-radius: 1.3cqw;
+            box-shadow: 0 6px 24px #0004;
+            font-size: 1.4cqw;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
             user-select: none;
+            pointer-events: none;
         }
 
-        .hearts {
-            font-size: 24px;
-            letter-spacing: 3px;
-        }
+        .campaign-stat { display: inline-block; }
+        .campaign-stat + .campaign-stat { margin-left: 1.2cqw; }
+        .campaign-stat span { color: #ffe096; }
+        .hearts { font-size: 1.6cqw; margin-top: 0.3cqw; }
+        .player-label, .player-powerups { font-size: 1.2cqw; }
+        .player-label.p1 { color: #b4ed86; }
+        .player-label.p2 { color: #dbbaff; }
 
-        .player-label {
-            font-size: 14px;
-            font-weight: bold;
-            margin-top: 6px;
-        }
-
-        .player-label.p1 {
-            color: #6fb33f;
-        }
-
-        .player-label.p2 {
-            color: #8b5fcf;
-        }
-
-        .player-powerups {
-            font-size: 14px;
-            margin-top: 2px;
-        }
-
-        #startScreen, #levelComplete, #gameOver {
+        #levelComplete, #gameOver, #customComplete, #duelOver {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 4;
             display: flex;
             flex-direction: column;
+            gap: 1.6cqw;
             justify-content: center;
             align-items: center;
-            background: rgba(0, 0, 0, 0.9);
-            color: #0f0;
+            background: #021710cf;
+            backdrop-filter: blur(7px);
+            font-size: 1.8cqw;
             text-align: center;
         }
 
-        h1 {
-            font-size: 72px;
-            margin-bottom: 20px;
-            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
-            animation: pulse 2s ease-in-out infinite;
+        h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
+        h2 { font-size: 4cqw; }
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            padding: 4.5vh 5vw;
+            background: linear-gradient(0deg,#021109bb,transparent 20%),
+                linear-gradient(90deg,#00130ca6,transparent 65%),
+                url('forest/title.webp') center 43% / cover;
+            overflow: auto;
         }
 
-        h2 {
-            font-size: 48px;
-            margin-bottom: 20px;
+        #startScreen header, #startScreen footer, .button-row, .tool-row, .record, button {
+            display: flex;
+            align-items: center;
         }
 
-        p {
-            font-size: 20px;
-            margin: 10px 0;
-        }
-
-        .warning {
-            color: #f00;
-            font-size: 36px;
-            margin-top: 20px;
-            animation: blink 1s ease-in-out infinite;
-        }
-
-        .button {
-            margin-top: 20px;
-            padding: 15px 30px;
-            font-size: 24px;
-            font-family: 'Courier New', monospace;
-            background: #0f0;
-            color: #000;
+        #startScreen header, #startScreen footer { justify-content: space-between; }
+        .record { gap: 12px; font-size: 15px; font-weight: 600; }
+        .record svg, #highScore { color: #ffdc85; }
+        #highScore { font-size: 20px; }
+        svg { width: 1.3em; height: 1.3em; flex-shrink: 0; }
+        button {
+            justify-content: center;
+            gap: .6em;
+            color: inherit;
+            font: 600 16px system-ui, sans-serif;
+            background: transparent;
             border: none;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
         }
-
-        .button-row {
+        button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+        #startScreen main {
+            align-self: center;
+            width: min(52vw, 84vh);
+            text-align: center;
+            padding-block: 25px;
+            font-size: min(1vw, 1.615vh);
+        }
+        h1 {
+            font-size: 10.7em;
+            letter-spacing: -.067em;
+            line-height: 1.08;
+            text-shadow: 0 .055em .12em #001208a6;
+            padding-right: .067em;
+        }
+        .sprig { width: 6.6em; height: 4em; color: #c6ed83; }
+        .subtitle {
             display: flex;
-            gap: 20px;
+            align-items: center;
             justify-content: center;
+            gap: 1.2em;
+            margin: 1em auto 3em;
+            font-size: 1.12em;
+            font-weight: 650;
+            text-transform: uppercase;
+            letter-spacing: .26em;
+            color: #ffe4a2;
         }
-
-        .button:hover {
-            background: #0ff;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+        .subtitle::before, .subtitle::after {
+            content: "";
+            width: 4.5em;
+            height: 1px;
+            background: #edcf85aa;
         }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        .button-row, .tool-row { justify-content: center; gap: 1.3em; }
+        .button, .pill {
+            padding: .95em 2em;
+            border-radius: 100px;
+            background: linear-gradient(#ffe59a, #efb94f);
+            color: #24210d;
+            font-size: 1em;
+            font-weight: 750;
+            box-shadow: inset 0 1px #fff7c0, 0 3px #8d5b19, 0 6px 18px #0005;
+            transition: transform .18s, filter .18s;
         }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+        .pill {
+            font-weight: 600;
+            color: #fff9de;
+            border: 1px solid #fff5cc99;
+            background: #071c13a8;
+            box-shadow: 0 3px 12px #0002;
+        }
+        header .pill { padding: .68em 1.25em; font-size: 15px; }
+        main .button, main .pill { font-size: 1.6em; }
+        main .button { min-width: 11em; }
+        #continueButton { margin: 0 auto 1em; }
+        .button:hover, .pill:hover { transform: translateY(-2px); filter: brightness(1.12); }
+        .pill:hover { background: #254121; }
+        .tool-row { margin: 2.7em auto; gap: 0; }
+        .tool-row button { padding: .15em 1.35em; font-size: 1.28em; }
+        .tool-row button + button { border-left: 1px solid #fff4c666; }
+        .tool-row svg, .tool-row button:hover { color: #ffda87; }
+        footer { font-size: clamp(11px, 1vw, 16px); color: #fff9ded4; }
+        footer button { font-size: inherit; }
+        footer button:hover { text-decoration: underline; }
+        .warning { font-weight: 600; color: #ffda87; letter-spacing: .03em; }
+        dialog {
+            margin: auto;
+            width: min(92vw, 500px);
+            padding: 32px;
+            color: #fff9de;
+            background: #0d241c;
+            border: 1px solid #e1c67699;
+            border-radius: 22px;
+            line-height: 1.6;
+        }
+        dialog::backdrop { background: #03130dc9; }
+        dialog h2 { font-size: 32px; }
+        dialog p { margin: 1em 0; }
+        dialog strong { color: #ffe296; }
+        dialog button { margin-top: 1em; }
+        @media (min-aspect-ratio: 17/10) {
+            #startScreen { background-position: center 30%; }
+        }
+        @media (min-aspect-ratio: 2/1) {
+            #startScreen { background-position: center 18%; }
+        }
+        @media (max-aspect-ratio: 6/5) {
+            #startScreen {
+                background-position: 76% center;
+                background-image: linear-gradient(#00100844,transparent 30%,#001008eb 66%), url('forest/title.webp');
+            }
+            #startScreen main { width: 90vw; font-size: min(1.68vw, 1.45vh); align-self: end; }
+            .tool-row button { font-size: max(12px,1.28em); }
+            main .button, main .pill { font-size: max(14px,1.6em); padding: .9em 1.4em; min-width: 0; }
+            .record, header .pill { font-size: 12px; gap: 6px; }
+            footer { flex-wrap: wrap; gap: 6px; }
         }
 
         .hidden {
@@ -211,10 +274,6 @@
 
         #glitchOverlay {
             z-index: 3;
-            /* Keep the shared canvas border's size so it lines up, but not its color or glow:
-               the difference blend would turn the game canvas's green frame black. */
-            border-color: transparent;
-            box-shadow: none;
             pointer-events: none;
             mix-blend-mode: difference;
         }
@@ -242,44 +301,44 @@
             gap: 6px;
             padding: 8px 10px;
             background: rgba(0, 0, 0, 0.82);
-            border-bottom: 2px solid #0f0;
+            border-bottom: 2px solid #c6ec99;
         }
 
         .ed-tool, .ed-action {
-            font-family: 'Courier New', monospace;
-            font-size: 15px;
-            padding: 6px 10px;
-            border: 2px solid #0a0;
-            background: #011a01;
-            color: #7CFC00;
+            font-family: system-ui, sans-serif;
+            font-size: 1.22cqw;
+            padding: .5cqw .8cqw;
+            border: 2px solid #638664;
+            background: #0d241c;
+            color: #d8f2c2;
             cursor: pointer;
             border-radius: 4px;
         }
 
         .ed-tool:hover, .ed-action:hover {
             background: #033203;
-            border-color: #0f0;
+            border-color: #c6ec99;
         }
 
         .ed-tool.active {
-            background: #0f0;
+            background: #c6ec99;
             color: #000;
-            border-color: #0ff;
-            box-shadow: 0 0 12px rgba(0, 255, 0, 0.7);
+            border-color: #ffdf92;
+            box-shadow: 0 0 12px rgba(255, 223, 146, 0.25);
         }
 
         .ed-action {
-            border-color: #0aa;
-            color: #0ff;
+            border-color: #b69e67;
+            color: #ffdf92;
         }
 
         #editorBar select {
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
+            font-family: system-ui, sans-serif;
+            font-size: 1.15cqw;
             padding: 5px;
-            background: #011a01;
-            color: #7CFC00;
-            border: 2px solid #0a0;
+            background: #0d241c;
+            color: #d8f2c2;
+            border: 2px solid #638664;
             border-radius: 4px;
         }
 
@@ -296,8 +355,8 @@
             bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
-            color: #0f0;
-            font-size: 15px;
+            color: #c6ec99;
+            font-size: 1.22cqw;
             text-align: center;
             text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
             background: rgba(0, 0, 0, 0.55);
@@ -306,44 +365,58 @@
             white-space: nowrap;
         }
 
-        .bean-swatch {
-            width: 26px;
-            height: 26px;
-            padding: 0;
-            border: 2px solid #0a0;
-            border-radius: 4px;
+        #beanEditorBar {
+            flex-direction: column;
+            gap: .7cqw;
+            padding: .7cqw;
+            border-bottom: .1cqw solid #ffe6a04a;
+            background: #061913f5;
+        }
+
+        .bean-tools, .bean-colors, #beanPalette {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: .6cqw;
+            white-space: nowrap;
+        }
+
+        .bean-tools button {
+            font-size: 1.23cqw;
+            line-height: 1.3;
+            border-width: .1cqw;
+            padding: .58cqw .8cqw;
+            border-radius: .5cqw;
+        }
+
+        .bean-tools .ed-sep { height: 2cqw; margin: 0 .3cqw; width: .1cqw; }
+        .bean-colors { gap: 1.4cqw; color: #fce5ad; font-size: 1.15cqw; font-weight: 600; }
+
+        .bean-swatch, #beanColorInput {
+            width: 2.55cqw;
+            height: 2.55cqw;
+            border: .1cqw solid #ffffff66;
+            border-radius: .55cqw;
             cursor: pointer;
         }
 
-        .bean-swatch.active {
-            border-color: #fff;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+        .bean-swatch.active, .bean-swatch:hover {
+            outline: .17cqw solid #fff;
+            outline-offset: .1cqw;
         }
 
         #beanColorInput {
-            width: 34px;
-            height: 30px;
-            padding: 0;
-            border: 2px solid #0a0;
-            border-radius: 4px;
-            background: #011a01;
-            cursor: pointer;
+            width: 3.8cqw;
+            padding: .15cqw;
+            background: #193429;
         }
 
-        #customComplete, #duelOver {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 4;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.9);
-            color: #0f0;
-            text-align: center;
+        #beanHint, #edHint {
+            bottom: .8cqw;
+            padding: .4cqw 1cqw;
+            max-width: 100%;
+            font-size: 1.2cqw;
+            white-space: normal;
         }
     </style>
 </head>
@@ -364,35 +437,68 @@
             <div class="hearts" id="hearts2">❤️❤️❤️</div>
             <div class="player-powerups" id="powerups2"></div>
             <div id="glitchWarning" class="hidden" style="color: #f00; font-size: 18px;">⚠️ REALITY UNSTABLE ⚠️</div>
-            <div id="bossWarning" class="hidden" style="color: #ff0; font-size: 20px; margin-top: 10px;">⚠️ BOSS BATTLE ⚠️</div>
-            <div id="miniGameWarning" class="hidden" style="color: #0ff; font-size: 20px; margin-top: 10px;">🎮 MINI GAME 🎮</div>
+            <div id="bossWarning" class="hidden" style="color: #ffe096; font-size: 1.55cqw; margin-top: .6cqw;">⚠️ BOSS BATTLE ⚠️</div>
+            <div id="miniGameWarning" class="hidden" style="color: #b5eed9; font-size: 1.55cqw; margin-top: .6cqw;">🎮 MINI GAME 🎮</div>
         </div>
 
         <div id="startScreen">
-            <h1>GREENBEAN</h1>
-            <p>A Side-Scrolling Adventure</p>
-            <p style="margin-top: 20px;">🎮 WASD or Arrow Keys - Move & Jump</p>
-            <p>🔫 X Key - Shoot enemies</p>
-            <p>🧎 C or Down - Crouch · 💾 S - Save progress</p>
-            <p>🪙 Earn coins from coins & kills · 🛒 Z - Shop for ally minions</p>
-            <p>💬 T - Talk (type a message, Enter to say it)</p>
-            <p style="margin-top: 10px;">🎯 Goal: Reach the end of each level!</p>
-            <p style="margin-top: 10px; font-size: 16px;">Collect power-ups: ⚡Speed 🦘Double Jump 🛡️Shield 🔥Rapid Fire</p>
-            <p class="warning">⚠️ DON'T PRESS SPACEBAR ⚠️</p>
-            <p style="margin-top: 20px; font-size: 14px; color: #8b5fcf; opacity: 0.8;">Press 2 or Enter during gameplay for Player 2 drop-in!</p>
-            <p style="font-size: 14px; color: #8b5fcf; opacity: 0.8;">Player 2: Arrow Keys - Move &amp; Jump · P - Shoot</p>
-            <p style="margin-top: 15px; font-size: 16px; opacity: 0.7;">High Score: <span id="highScore">0</span></p>
-            <button class="button" id="continueButton" onclick="continueGame()" style="display:none;">CONTINUE</button>
-            <div class="button-row">
-                <button class="button" onclick="startGame()">START GAME</button>
-                <button class="button" onclick="startDuel()">⚔️ DUEL</button>
-            </div>
-            <div class="button-row">
-                <button class="button" onclick="openEditor()">MAKE YOUR OWN LEVEL</button>
-                <button class="button" onclick="openBeanEditor()">DESIGN YOUR BEAN</button>
-            </div>
-            <p style="margin-top: 20px; font-size: 14px; opacity: 0.6;">Written by Zeko Benson<br>Copyright © 2026</p>
-            <p style="margin-top: 15px; font-size: 12px; opacity: 0.5;">Special Thanks:<br>Marc Benson, Simeon Statam, and Andrew Benson</p>
+            <header>
+                <div class="record">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7M12 15v4m-4 2h8"/></svg>
+                    High score <span id="highScore">0</span>
+                </div>
+                <button class="pill" onclick="document.getElementById('controls').showModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="5" width="22" height="14" rx="3"/><path stroke-dasharray="2 2" d="M5 9h14M5 12h14"/><path d="M8 15h8"/></svg>
+                    Controls
+                </button>
+            </header>
+            <main>
+                <svg class="sprig" viewBox="0 0 80 48" fill="currentColor" aria-hidden="true">
+                    <path d="M39 47C38 19 52 5 76 3c-2 16-11 29-30 28 4-8 11-14 20-20C51 18 43 31 42 47Z"/>
+                    <path fill="#91c35d" d="M36 34Q14 38 4 13q30-3 33 17Q26 20 15 19q13 5 21 15"/>
+                </svg>
+                <h1>Greenbean</h1>
+                <p class="subtitle">A side-scrolling adventure</p>
+                <button class="button" id="continueButton" onclick="continueGame()" style="display:none;">Continue</button>
+                <div class="button-row">
+                    <button class="button" onclick="startGame()">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4q0-3 3-1l13 8q2 1 0 2L8 21q-3 2-3-1Z"/></svg>
+                        Start game
+                    </button>
+                    <button class="pill" onclick="startDuel()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m3 3 4 1 12 13-2 2L4 7zM14 20l6-6m-2 4 4 4M14 8l4-4 4-1-1 4-5 5M9 14l-4 5-1-1 4-5m-5 1 7 7M2 22l4-4"/></svg>
+                        Duel
+                    </button>
+                </div>
+                <div class="tool-row">
+                    <button onclick="openEditor()">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+                        Make a level
+                    </button>
+                    <button onclick="openBeanEditor()">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M3 21l1-5L17 3q3-3 5 2L8 20zM14 6l4 4M4 16l4 4"/></svg>
+                        Design your bean
+                    </button>
+                </div>
+            </main>
+            <footer>
+                <button onclick="document.getElementById('credits').showModal()">© 2026 Zeko Benson · Credits</button>
+                <span class="warning">Don’t press the spacebar!</span>
+            </footer>
+            <dialog id="controls" aria-labelledby="controlsTitle">
+                <h2 id="controlsTitle">Controls</h2>
+                <p>Reach the can at the end of each level. Collect power-ups and earn coins from pickups and defeated enemies.</p>
+                <p><strong>A / D</strong> Move · <strong>W</strong> Jump · <strong>C</strong> Crouch · <strong>X</strong> Shoot<br>You can also use the arrow keys when playing solo.</p>
+                <p><strong>S</strong> Save · <strong>Z</strong> Shop for allies · <strong>B / G</strong> Pause and change clothes · <strong>T</strong> Talk, then press Enter to speak.</p>
+                <p><strong>Player two</strong> can join with 2 or Enter. Use the arrow keys to move and jump, and P to shoot.</p>
+                <form method="dialog"><button class="button">Got it</button></form>
+            </dialog>
+            <dialog id="credits" aria-labelledby="creditsTitle">
+                <h2 id="creditsTitle">Greenbean</h2>
+                <p>Written by Zeko Benson<br>Copyright © 2026</p>
+                <p>Special thanks to Marc Benson, Simeon Statam, and Andrew Benson.</p>
+                <form method="dialog"><button class="button">Back</button></form>
+            </dialog>
         </div>
 
         <div id="levelComplete" class="hidden">
@@ -465,21 +571,26 @@
 
         <div id="beanEditorScreen" class="hidden">
             <div id="beanEditorBar">
-                <button class="ed-action" id="beanPlayerButton" onclick="switchBeanEditorPlayer()">🎮 Player 1</button>
-                <span class="ed-sep"></span>
-                <button class="ed-tool" data-bean-tool="pen">✏️ Pen</button>
-                <button class="ed-tool" data-bean-tool="eraser">🧽 Eraser</button>
-                <button class="ed-tool" data-bean-tool="fill">🪣 Fill</button>
-                <button class="ed-tool" data-bean-tool="picker">💧 Pick Color</button>
-                <button class="ed-tool" id="beanMirrorButton" onclick="toggleBeanMirror()">🪞 Mirror</button>
-                <span class="ed-sep"></span>
-                <span id="beanPalette"></span>
-                <input type="color" id="beanColorInput" title="Any color">
-                <button class="ed-action" onclick="undoBeanEdit()">↩ Undo</button>
-                <button class="ed-action" onclick="resetBeanToClassic()">🌱 Classic</button>
-                <button class="ed-action" onclick="clearBeanDesign()">🧹 Blank</button>
-                <button class="ed-action" id="beanWearButton" onclick="toggleBeanWearing()">👕 Wear It: OFF</button>
-                <button class="ed-action" onclick="backToStartFromBeanEditor()">⬅ Back</button>
+                <div class="bean-tools">
+                    <button class="ed-action" id="beanPlayerButton" onclick="switchBeanEditorPlayer()">🎮 Player 1</button>
+                    <span class="ed-sep"></span>
+                    <button class="ed-tool" data-bean-tool="pen">✏️ Pen</button>
+                    <button class="ed-tool" data-bean-tool="eraser">🧽 Eraser</button>
+                    <button class="ed-tool" data-bean-tool="fill">🪣 Fill</button>
+                    <button class="ed-tool" data-bean-tool="picker">💧 Pick Color</button>
+                    <button class="ed-tool" id="beanMirrorButton" onclick="toggleBeanMirror()">🪞 Mirror</button>
+                    <span class="ed-sep"></span>
+                    <button class="ed-action" onclick="undoBeanEdit()">↩ Undo</button>
+                    <button class="ed-action" onclick="resetBeanToClassic()">🌱 Classic</button>
+                    <button class="ed-action" onclick="clearBeanDesign()">🧹 Blank</button>
+                    <button class="ed-action" id="beanWearButton" onclick="toggleBeanWearing()">👕 Wear It: OFF</button>
+                    <button class="ed-action" onclick="backToStartFromBeanEditor()">⬅ Back</button>
+                </div>
+                <div class="bean-colors">
+                    <span id="beanPalette" role="group" aria-label="Paint colors"></span>
+                    <label for="beanColorInput">Custom color</label>
+                    <input type="color" id="beanColorInput" title="Any color">
+                </div>
             </div>
             <div id="beanHint">Click or drag to paint • Your bean saves automatically</div>
         </div>
@@ -504,46 +615,23 @@
             uniform float u_glitchIntensity;
             uniform float u_levelTheme;
 
-            vec3 hsv2rgb(vec3 c) {
-                vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
-                vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
-                return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
-            }
-
+            // The transparent atmosphere lets the woodland scroll independently underneath.
             void main() {
                 vec2 uv = v_uv;
-
-                // Glitch distortion - much more intense
-                if (u_glitchIntensity > 0.0) {
-                    float glitch = u_glitchIntensity;
-                    uv.x += sin(uv.y * 50.0 + u_time * 20.0) * glitch * 0.1;
-                    uv.y += cos(uv.x * 40.0 + u_time * 15.0) * glitch * 0.1;
-
-                    // Reality tears
-                    if (mod(uv.y * 20.0 + u_time * 10.0, 1.0) < 0.1 * glitch) {
-                        uv.x += 0.3 * glitch;
-                    }
-                }
-
-                float angle = atan(uv.y - 0.5, uv.x - 0.5);
-                float dist = length(uv - 0.5);
-
-                // Theme-based colors
-                float hueOffset = u_levelTheme * 0.25;
-                float hue = angle / 6.28318 + u_time * 0.1 + dist * 0.5 + hueOffset;
-                float sat = 0.7 + sin(u_time * 2.0) * 0.3;
-                float val = 0.3 + dist * 0.4 + sin(u_time * 3.0 + dist * 5.0) * 0.1;
-
-                vec3 color = hsv2rgb(vec3(fract(hue), sat, val));
-
-                // Glitch effects
-                if (u_glitchIntensity > 0.7) {
-                    color = 1.0 - color;
-                    // Add scary red tint
-                    color.r += 0.3 * u_glitchIntensity;
-                }
-
-                gl_FragColor = vec4(color, 1.0);
+                float dusk = 0.5 - 0.5 * cos(u_levelTheme * 1.4);
+                vec3 shade = mix(vec3(0.025, 0.13, 0.10), vec3(0.04, 0.06, 0.22), dusk);
+                float opacity = 0.34 + 0.22 * dusk + 0.15 * (1.0 - uv.y);
+                vec2 drift = uv * vec2(14.0, 10.0) - u_time * vec2(0.08, 0.13);
+                vec2 cell = floor(drift);
+                float seed = fract(sin(dot(cell, vec2(19.1, 45.2))) * 157.3);
+                vec2 offset = 0.28 * sin(vec2(seed * 32.0, seed * 75.0) + u_time * 0.6);
+                float d = length(fract(drift) - 0.5 - offset);
+                float pollen = (1.0 - smoothstep(0.0, 0.05, d)) * seed;
+                vec3 light = mix(shade, vec3(1.0, 0.89, 0.48), pollen);
+                float tear = step(0.75, sin(uv.y * 94.0 + u_time * 35.0));
+                light = mix(light, vec3(0.95, 0.06, 0.32), tear * u_glitchIntensity);
+                float alpha = min(1.0, opacity + pollen);
+                gl_FragColor = vec4(light * alpha, alpha);
             }
         `;
 
@@ -1486,12 +1574,11 @@
         const bgCanvas = document.getElementById('bgCanvas');
         const gameCanvas = document.getElementById('gameCanvas');
         const glitchCanvas = document.getElementById('glitchOverlay');
-        const bgCtx = bgCanvas.getContext('webgl') || bgCanvas.getContext('experimental-webgl');
+        const gl = bgCanvas.getContext('webgl') || bgCanvas.getContext('experimental-webgl');
         const ctx = gameCanvas.getContext('2d');
         const glitchCtx = glitchCanvas.getContext('2d');
 
         // WebGL Setup
-        let gl = bgCtx;
         let shaderProgram;
         let timeUniform;
         let glitchUniform;
@@ -1499,6 +1586,7 @@
 
         function compileShader(type, source) {
             const shader = gl.createShader(type);
+            if (!shader) return null;
             gl.shaderSource(shader, source);
             gl.compileShader(shader);
 
@@ -1513,38 +1601,61 @@
 
         function initShaders() {
             const vertexShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+            if (!vertexShader) return null;
             const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
-
-            shaderProgram = gl.createProgram();
-            gl.attachShader(shaderProgram, vertexShader);
-            gl.attachShader(shaderProgram, fragmentShader);
-            gl.linkProgram(shaderProgram);
-
-            if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-                console.error('Shader program linking error:', gl.getProgramInfoLog(shaderProgram));
-                return;
+            const program = fragmentShader && gl.createProgram();
+            if (program) {
+                gl.attachShader(program, vertexShader);
+                gl.attachShader(program, fragmentShader);
+                gl.linkProgram(program);
+            }
+            gl.deleteShader(vertexShader);
+            if (fragmentShader) gl.deleteShader(fragmentShader);
+            if (!program) return null;
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                console.error('Shader program linking error:', gl.getProgramInfoLog(program));
+                gl.deleteProgram(program);
+                return null;
             }
 
-            gl.useProgram(shaderProgram);
+            gl.useProgram(program);
 
             const positions = new Float32Array([
                 -1, -1, 1, -1, -1, 1, 1, 1
             ]);
 
             const positionBuffer = gl.createBuffer();
+            if (!positionBuffer) {
+                gl.useProgram(null);
+                gl.deleteProgram(program);
+                return null;
+            }
             gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
             gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
 
-            const positionLocation = gl.getAttribLocation(shaderProgram, 'a_position');
+            const positionLocation = gl.getAttribLocation(program, 'a_position');
             gl.enableVertexAttribArray(positionLocation);
             gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 
-            timeUniform = gl.getUniformLocation(shaderProgram, 'u_time');
-            glitchUniform = gl.getUniformLocation(shaderProgram, 'u_glitchIntensity');
-            levelThemeUniform = gl.getUniformLocation(shaderProgram, 'u_levelTheme');
+            timeUniform = gl.getUniformLocation(program, 'u_time');
+            glitchUniform = gl.getUniformLocation(program, 'u_glitchIntensity');
+            levelThemeUniform = gl.getUniformLocation(program, 'u_levelTheme');
+            return program;
+        }
+
+        function initializeLighting() {
+            shaderProgram = gl && initShaders();
+            bgCanvas.classList.toggle('animated', Boolean(shaderProgram));
+            if (!shaderProgram) console.warn('Forest lighting unavailable. Using static shading.');
         }
 
         function renderBackground() {
+            const editing = gameState === 'EDITOR';
+            const distance = editing ? editorCameraX : cameraX;
+            const worldWidth = editing ? EDITOR_LEVEL_WIDTH : level?.width;
+            const travel = worldWidth > WIDTH ? distance / (worldWidth - WIDTH) : .5;
+            bgCanvas.style.backgroundPositionX = (100 * travel) + '%';
+            if (!gl || !shaderProgram) return;
             gl.uniform1f(timeUniform, gameTime / 1000);
             gl.uniform1f(glitchUniform, glitchIntensity);
             gl.uniform1f(levelThemeUniform, currentLevel - 1);
@@ -2267,18 +2378,149 @@
             });
         }
 
-        // Draws feet from beanFeet() as rings, like the letter "o".
-        function drawBeanFeet(ctx, feet, playerIndex) {
-            const colors = PLAYER_BEAN_COLORS[playerIndex];
-            for (const foot of feet) {
-                ctx.fillStyle = colors.highlight;
-                ctx.strokeStyle = colors.shadow;
-                ctx.lineWidth = foot.radius * 0.45;
+        // Keep the pod, backpack and boots articulated so each foot can follow the terrain.
+        function drawBeanFeet(ctx, feet) {
+            ctx.save();
+            for (const { x, y, radius } of feet) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(radius, radius);
+                const leather = ctx.createLinearGradient(0, -1.5, 0, 1);
+                leather.addColorStop(0, '#ffce7d');
+                leather.addColorStop(.22, '#804224');
+                leather.addColorStop(.62, '#ab6138');
+                leather.addColorStop(1, '#23150e');
+                ctx.fillStyle = leather;
+                ctx.strokeStyle = '#24160f';
+                ctx.lineWidth = .2;
                 ctx.beginPath();
-                ctx.arc(foot.x, foot.y, foot.radius - ctx.lineWidth / 2, 0, Math.PI * 2);
+                ctx.moveTo(-.85, .85);
+                ctx.lineTo(-.8, -1.4);
+                ctx.lineTo(.56, -1.4);
+                ctx.lineTo(.78, -.32);
+                ctx.quadraticCurveTo(1.75, -.28, 1.52, .84);
+                ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
+                ctx.fillStyle = '#221910';
+                ctx.fillRect(-.97, .64, 2.65, .36);
+                ctx.fillStyle = '#ffdc9a';
+                ctx.fillRect(.08, -.98, .6, .13);
+                ctx.fillRect(.21, -.58, .57, .13);
+                ctx.restore();
             }
+            ctx.restore();
+        }
+
+        function drawPod(ctx, playerIndex, geo) {
+            const { topY, bodyWidth, bodyHeight } = geo;
+            ctx.save();
+            ctx.translate(0, topY);
+            ctx.scale(bodyWidth / 24, bodyHeight / 80);
+
+            if (!equippedItem('cape').draw) {
+                const pack = ctx.createLinearGradient(-23, 25, -8, 52);
+                pack.addColorStop(0, '#ffd98e');
+                pack.addColorStop(.32, '#a25b2c');
+                pack.addColorStop(1, '#32190e');
+                ctx.fillStyle = pack;
+                ctx.strokeStyle = '#392113';
+                ctx.beginPath();
+                ctx.roundRect(-22, 30, 18, 28, 5);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#562711';
+                ctx.fillRect(-22, 39, 14, 2);
+                ctx.fillStyle = '#ffcd65';
+                ctx.fillRect(-19, 37, 3, 6);
+            }
+
+            const colors = playerIndex === 0
+                ? ['#fffac8', '#bedc39', '#73ae19', '#2b650f', '#123509', '#d7eb5f']
+                : ['#fff6da', '#e6b6ff', '#ab69e2', '#652da4', '#310d50', '#d29eff'];
+            if (!equippedItem('hat').draw) {
+                ctx.strokeStyle = colors[1];
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, 3);
+                ctx.bezierCurveTo(-2, -9, -14, -10, -11, -3);
+                ctx.stroke();
+            }
+
+            const skin = ctx.createLinearGradient(-13, 0, 13, 0);
+            [0, .16, .43, .8, .95, 1].forEach((stop, i) => skin.addColorStop(stop, colors[i]));
+            ctx.fillStyle = skin;
+            ctx.beginPath();
+            ctx.moveTo(0, -1);
+            ctx.bezierCurveTo(17, 5, 10, 20, 10, 35);
+            ctx.bezierCurveTo(8, 55, 18, 76, 2, 80);
+            ctx.bezierCurveTo(-14, 82, -15, 44, -12, 28);
+            ctx.bezierCurveTo(-10, 12, -11, 6, 0, -1);
+            ctx.fill();
+            ctx.strokeStyle = '#fafaac';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.save();
+            ctx.clip();
+            for (const y of [12, 34, 52, 69]) {
+                const light = ctx.createRadialGradient(-5, y, 0, -5, y, 14);
+                light.addColorStop(0, '#ffffb563');
+                light.addColorStop(1, '#172d001a');
+                ctx.fillStyle = light;
+                ctx.fillRect(-14, y - 11, 28, 22);
+            }
+            ctx.strokeStyle = '#17370788';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-16, 19, -8, 71, 2, 80);
+            ctx.stroke();
+            ctx.fillStyle = '#fffddc99';
+            for (let i = 0; i < 45; i++) {
+                ctx.fillRect(10 * Math.cos(i * 71), (i * 13) % 79, .8, 1);
+            }
+            ctx.restore();
+
+            if (!equippedItem('neck').draw) {
+                const scarf = ctx.createLinearGradient(0, 24, 0, 35);
+                scarf.addColorStop(0, '#fff4a7');
+                scarf.addColorStop(.42, '#ffbb26');
+                scarf.addColorStop(1, '#96460a');
+                ctx.fillStyle = scarf;
+                ctx.beginPath();
+                ctx.roundRect(-14, 25, 27, 9, 4);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(-11, 25);
+                ctx.quadraticCurveTo(-20, 32, -30, 29 + Math.sin(gameTime / 135) * 3);
+                ctx.lineTo(-28, 37);
+                ctx.quadraticCurveTo(-16, 38, -8, 30);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawBeanFace(ctx, geo, blinking) {
+            ctx.save();
+            ctx.translate(1, geo.eyeY);
+            ctx.scale(geo.size / 40, geo.bodyHeight / 80);
+            ctx.strokeStyle = '#2e1b0a';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(1, 3, 4, .35, Math.PI - .35);
+            ctx.stroke();
+            for (const x of [-5, 6]) {
+                ctx.fillStyle = '#130f09';
+                ctx.beginPath();
+                ctx.ellipse(x, 0, 3.25, blinking ? .7 : 3.8, 0, 0, Math.PI * 2);
+                ctx.fill();
+                if (!blinking) {
+                    ctx.fillStyle = 'white';
+                    ctx.beginPath();
+                    ctx.arc(x - .9, -1.4, 1.22, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            ctx.restore();
         }
 
         class Player {
@@ -2321,8 +2563,6 @@
                     magnet: 0
                 };
 
-                this.bodyColor = PLAYER_BEAN_COLORS[playerIndex].body;
-                this.highlightColor = PLAYER_BEAN_COLORS[playerIndex].highlight;
             }
 
             // Attempt a jump. A ground/coyote jump keeps double-jumps; otherwise
@@ -2438,7 +2678,7 @@
                 const bob = this.dead ? 0 : (this.onGround ? Math.sin(this.bobPhase) * 2 : 0);
 
                 // Calculate distance to nearest platform below for shadow
-                let distanceToGround = 100;
+                let distanceToGround = Infinity;
                 platforms.forEach(plat => {
                     if (this.x > plat.x && this.x < plat.x + plat.width && plat.y > this.y) {
                         const dist = plat.y - this.y;
@@ -2450,6 +2690,12 @@
 
                 ctx.save();
                 ctx.translate(screenX, this.y);
+
+                if (!this.dead && distanceToGround < 200) {
+                    ctx.globalAlpha = Math.max(0, 1 - (distanceToGround - this.size) / 160);
+                    drawShadow(0, distanceToGround, this.size * .83);
+                    ctx.globalAlpha = 1;
+                }
 
                 // Ghost rendering for dead players; a freshly hit duelist blinks.
                 if (this.dead) {
@@ -2585,16 +2831,6 @@
                     ctx.restore();
                 }
 
-                // Shadow - gets smaller and fainter with height
-                const shadowScale = Math.max(0.3, 1 - distanceToGround / 200);
-                const shadowAlpha = Math.max(0.1, shadowScale * 0.4);
-                const shadowOffset = Math.min(distanceToGround * 0.5, this.size * 2);
-
-                ctx.fillStyle = `rgba(0, 0, 0, ${shadowAlpha})`;
-                ctx.beginPath();
-                ctx.ellipse(0, shadowOffset, this.size * 0.8 * shadowScale, this.size * 0.3 * shadowScale, 0, 0, Math.PI * 2);
-                ctx.fill();
-
                 // Body (with idle breathing scale) - slimmer width for a more bean-like shape.
                 // Crouching squashes the body shorter and wider while keeping feet planted.
                 const bodyScale = 1 + idleBreath;
@@ -2620,31 +2856,10 @@
                 if (wearsBeanDesign) {
                     drawBeanDesign(ctx, this.playerIndex, topY, bodyWidth, bodyHeight);
                 } else {
-                    // Base color
-                    ctx.fillStyle = this.bodyColor;
-                    ctx.fillRect(-bodyWidth/2, topY, bodyWidth, bodyHeight);
-
-                    // Vertical lighting: bright top, shaded bottom (reads as a rounded, lit surface)
-                    const lightGrad = ctx.createLinearGradient(0, topY, 0, topY + bodyHeight);
-                    lightGrad.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
-                    lightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0)');
-                    lightGrad.addColorStop(0.7, 'rgba(0, 0, 0, 0)');
-                    lightGrad.addColorStop(1, 'rgba(0, 0, 0, 0.38)');
-                    ctx.fillStyle = lightGrad;
-                    ctx.fillRect(-bodyWidth/2, topY, bodyWidth, bodyHeight);
-
-                    // Colored face band
-                    ctx.fillStyle = this.highlightColor;
-                    ctx.fillRect(-bodyWidth/2, topY, bodyWidth, this.size * 0.3);
-
-                    // Glossy specular highlight near the top-left
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                    ctx.beginPath();
-                    ctx.ellipse(-bodyWidth * 0.16, topY + this.size * 0.15, bodyWidth * 0.26, this.size * 0.15, 0, 0, Math.PI * 2);
-                    ctx.fill();
+                    drawPod(ctx, this.playerIndex, clothingGeo);
                 }
 
-                drawBeanFeet(ctx, feet, this.playerIndex);
+                drawBeanFeet(ctx, feet);
                 drawClothingLayer(ctx, 'body', clothingGeo);
                 drawClothingLayer(ctx, 'head', clothingGeo);
 
@@ -2662,24 +2877,7 @@
                     ctx.moveTo(12, eyeY - 4); ctx.lineTo(4, eyeY + 4);
                     ctx.stroke();
                 } else {
-                    // Eyes (blink occasionally when idle)
-                    const isBlinking = Math.abs(this.vx) < 0.5 && Math.sin(gameTime / 3000) > 0.98;
-                    const eyeHeight = isBlinking ? 2 : 5;
-
-                    ctx.fillStyle = '#fff';
-                    ctx.beginPath();
-                    ctx.arc(-8, eyeY, eyeHeight, 0, Math.PI * 2);
-                    ctx.arc(8, eyeY, eyeHeight, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    if (!isBlinking) {
-                        ctx.fillStyle = '#000';
-                        ctx.beginPath();
-                        ctx.arc(-8, eyeY, 2, 0, Math.PI * 2);
-                        ctx.arc(8, eyeY, 2, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
+                    drawBeanFace(ctx, clothingGeo, Math.abs(this.vx) < .5 && gameTime % 3800 < 115);
                     drawClothingLayer(ctx, 'face', clothingGeo);
                 }
 
@@ -2824,23 +3022,8 @@
                 const sy = this.y + Math.sin(this.bob) * 4;
                 ctx.save();
                 ctx.translate(sx, sy);
-                ctx.fillStyle = this.config.color;
-                ctx.globalAlpha = 0.3;
-                ctx.beginPath();
-                ctx.arc(0, 0, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.globalAlpha = 1;
-                ctx.beginPath();
-                ctx.arc(0, 0, this.size * 0.55, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(3, -2, 4, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.arc(4, -2, 2, 0, Math.PI * 2);
-                ctx.fill();
+                drawGlow(0, 0, this.size, this.config.color);
+                drawSprite('ally', -this.size * .8, -this.size * .7, this.size * 1.6, this.size * 1.4);
                 ctx.restore();
             }
         }
@@ -3055,12 +3238,8 @@
                 ctx.save();
                 ctx.translate(screenX, this.y);
 
-                // Soft ground shadow (skip floating flyers and static targets)
-                if (!this.isTarget && this.enemyType !== 'flyer') {
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-                    ctx.beginPath();
-                    ctx.ellipse(0, this.size/2, this.size * 0.45, this.size * 0.16, 0, 0, Math.PI * 2);
-                    ctx.fill();
+                if (!this.isTarget && this.enemyType !== 'flyer' && this.vy === 0) {
+                    drawShadow(0, this.size / 2, this.size * .62);
                 }
 
                 // Target appearance (bullseye)
@@ -3090,11 +3269,6 @@
                     return;
                 }
 
-                // Face the direction of movement
-                if (this.vx < 0) {
-                    ctx.scale(-1, 1);
-                }
-
                 // Sleeping effect - draw Zzz
                 if (this.sleeping) {
                     ctx.fillStyle = '#fff';
@@ -3106,208 +3280,15 @@
                     ctx.fillText('z', this.size/2 + 27, -this.size/2 - 28);
                 }
 
-                // Main body - color based on type
-                let color, highlightColor;
-
-                if (this.isMinion) {
-                    color = '#33f';
-                    highlightColor = '#66f';
-                } else {
-                    switch (this.enemyType) {
-                        case 'fast':
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#ff9900'; // Orange
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#ffbb44';
-                            break;
-                        case 'tank':
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#888'; // Gray
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#aaa';
-                            break;
-                        case 'flyer':
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#9f3'; // Green
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#bf6';
-                            break;
-                        case 'jumper':
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#f0f'; // Magenta
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#f6f';
-                            break;
-                        case 'shooter':
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#09f'; // Cyan
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#6cf';
-                            break;
-                        default:
-                            color = glitchIntensity > 0 ? '#ff00ff' : '#f33'; // Red
-                            highlightColor = glitchIntensity > 0 ? '#ff66ff' : '#f66';
-                            break;
-                    }
-                }
-
-                // Draw body shape based on type
-                if (this.enemyType === 'tank') {
-                    // Tank - rectangular and bulky
-                    ctx.fillStyle = color;
-                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size * 0.8);
-                    ctx.fillStyle = highlightColor;
-                    ctx.fillRect(-this.size/3, -this.size/3, this.size/1.5, this.size/3);
-
-                    // Armor plates
-                    ctx.strokeStyle = '#555';
-                    ctx.lineWidth = 3;
-                    ctx.strokeRect(-this.size/2, -this.size/2, this.size, this.size * 0.8);
-                } else if (this.enemyType === 'flyer') {
-                    // Flyer - round with wings
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, this.size/2, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = highlightColor;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, this.size/3, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Wings
-                    const wingFlap = Math.sin(this.angle * 5) * 0.3;
-                    ctx.fillStyle = color;
-                    ctx.globalAlpha = 0.7;
-                    ctx.beginPath();
-                    ctx.ellipse(-this.size/2, 0, this.size/2, this.size/4 * (1 + wingFlap), 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.ellipse(this.size/2, 0, this.size/2, this.size/4 * (1 + wingFlap), 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.globalAlpha = 1;
-                } else if (this.enemyType === 'fast') {
-                    // Fast - sleek and narrow
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.moveTo(this.size/2, 0);
-                    ctx.lineTo(-this.size/3, -this.size/2);
-                    ctx.lineTo(-this.size/2, 0);
-                    ctx.lineTo(-this.size/3, this.size/2);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.fillStyle = highlightColor;
-                    ctx.fillRect(-this.size/4, -this.size/4, this.size/2, this.size/2);
-
-                    // Speed lines
-                    ctx.strokeStyle = highlightColor;
-                    ctx.lineWidth = 2;
-                    for (let i = 0; i < 3; i++) {
-                        const offset = i * 8 - 8;
-                        ctx.beginPath();
-                        ctx.moveTo(-this.size/2 - 10 - offset, -this.size/4 + i * 8);
-                        ctx.lineTo(-this.size/2 - 20 - offset, -this.size/4 + i * 8);
-                        ctx.stroke();
-                    }
-                } else {
-                    // Default square body
-                    ctx.fillStyle = color;
-                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
-                    ctx.fillStyle = highlightColor;
-                    ctx.fillRect(-this.size/3, -this.size/3, this.size/3, this.size/3);
-                }
-
-                // Napkin/bib around neck
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(-this.size/3, this.size/4, this.size/1.5, this.size/3);
-                // Napkin pattern
-                ctx.strokeStyle = '#ddd';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(-this.size/3, this.size/3);
-                ctx.lineTo(this.size/3, this.size/3);
-                ctx.stroke();
-
-                // Eyes - closed if sleeping, angry if awake
-                if (this.sleeping) {
-                    // Closed eyes
-                    ctx.strokeStyle = '#000';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.moveTo(-this.size/4 - 5, -this.size/6);
-                    ctx.lineTo(-this.size/4 + 5, -this.size/6);
-                    ctx.moveTo(this.size/4 - 5, -this.size/6);
-                    ctx.lineTo(this.size/4 + 5, -this.size/6);
-                    ctx.stroke();
-                } else {
-                    // Open eyes - angry/hungry
-                    ctx.fillStyle = '#fff';
-                    ctx.beginPath();
-                    ctx.arc(-this.size/4, -this.size/6, this.size/8, 0, Math.PI * 2);
-                    ctx.arc(this.size/4, -this.size/6, this.size/8, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Pupils - looking at player direction
-                    ctx.fillStyle = '#000';
-                    ctx.beginPath();
-                    ctx.arc(-this.size/4 - 1, -this.size/6, this.size/16, 0, Math.PI * 2);
-                    ctx.arc(this.size/4 - 1, -this.size/6, this.size/16, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Angry eyebrows
-                    ctx.strokeStyle = '#000';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(-this.size/3, -this.size/4);
-                    ctx.lineTo(-this.size/6, -this.size/3);
-                    ctx.moveTo(this.size/3, -this.size/4);
-                    ctx.lineTo(this.size/6, -this.size/3);
-                    ctx.stroke();
-                }
-
-                // Mouth - hungry/drooling
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.arc(0, this.size/8, this.size/6, 0, Math.PI);
-                ctx.fill();
-
-                // Teeth
-                ctx.fillStyle = '#fff';
-                for (let i = 0; i < 4; i++) {
-                    const tx = -this.size/6 + i * this.size/9;
-                    ctx.fillRect(tx, this.size/8 - 2, this.size/12, 4);
-                }
-
-                // Tongue
-                ctx.fillStyle = '#ff6b9d';
-                ctx.beginPath();
-                ctx.ellipse(0, this.size/6, this.size/12, this.size/10, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Fork in left hand
-                ctx.strokeStyle = '#888';
-                ctx.lineWidth = 2;
-                ctx.fillStyle = '#888';
-                const forkX = -this.size/2 - 8;
-                const forkY = this.size/6;
-                // Fork handle
-                ctx.fillRect(forkX - 1, forkY, 2, 12);
-                // Fork prongs
-                for (let i = 0; i < 3; i++) {
-                    ctx.fillRect(forkX - 3 + i * 2, forkY - 6, 1, 6);
-                }
-
-                // Knife in right hand
-                ctx.fillStyle = '#999';
-                const knifeX = this.size/2 + 8;
-                const knifeY = this.size/6;
-                // Knife handle
-                ctx.fillStyle = '#654321';
-                ctx.fillRect(knifeX - 1, knifeY, 2, 10);
-                // Knife blade
-                ctx.fillStyle = '#ccc';
-                ctx.beginPath();
-                ctx.moveTo(knifeX - 2, knifeY - 10);
-                ctx.lineTo(knifeX + 2, knifeY - 10);
-                ctx.lineTo(knifeX + 1, knifeY);
-                ctx.lineTo(knifeX - 1, knifeY);
-                ctx.closePath();
-                ctx.fill();
-                // Blade shine
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(knifeX, knifeY - 8, 1, 6);
-
+                if (this.vx < 0) ctx.scale(-1, 1);
+                if (this.isMinion) drawGlow(0, 0, this.size, '#676bff');
+                if (glitchIntensity > 0) drawGlow(0, 0, this.size, '#fe2aaa');
+                const width = this.size * 1.14;
+                const height = this.size * .95;
+                const step = this.sleeping ? 0 : Math.sin(this.angle * 12) * Math.min(1.5, Math.abs(this.vx));
+                ctx.translate(0, this.size / 2 - Math.abs(step));
+                ctx.rotate(step * .035);
+                drawSprite(this.enemyType, -width / 2, -height, width, height);
                 ctx.restore();
             }
 
@@ -3321,13 +3302,13 @@
         // Distinct boss archetypes. Each varies in look, movement, and attacks.
         // gravityFactor 0 = flyer (hovers). minionInterval Infinity = never spawns minions.
         const BOSS_CONFIGS = {
-            chef:    { name: 'THE CHEF',        body: '#0033cc', accent: '#4466ff', trim: '#ffffff', size: 80,  healthMult: 1.0,  gravityFactor: 1, proj: '#ff3300', minionInterval: 5 },
-            inferno: { name: 'THE INFERNO',     body: '#cc2200', accent: '#ff7700', trim: '#ffdd00', size: 78,  healthMult: 0.9,  gravityFactor: 1, proj: '#ff7700', minionInterval: Infinity },
-            frost:   { name: 'THE FROST GOLEM', body: '#4a9cc9', accent: '#d6f2ff', trim: '#ffffff', size: 104, healthMult: 1.5,  gravityFactor: 1, proj: '#88ddff', minionInterval: Infinity },
-            swarm:   { name: 'THE SWARM QUEEN', body: '#5a2d82', accent: '#3ddc84', trim: '#c9a0ff', size: 76,  healthMult: 0.85, gravityFactor: 0, proj: '#a0ff40', minionInterval: 1.6 },
-            volt:    { name: 'THE VOLT',        body: '#e6c200', accent: '#fff480', trim: '#222222', size: 70,  healthMult: 0.8,  gravityFactor: 1, proj: '#ffee33', minionInterval: Infinity },
-            shadow:  { name: 'THE SHADOW',      body: '#2a0d45', accent: '#8b5fcf', trim: '#c9a0ff', size: 84,  healthMult: 1.1,  gravityFactor: 1, proj: '#b060ff', minionInterval: 4 },
-            mega:    { name: 'THE FINAL BEAN',  body: '#141414', accent: '#ff00aa', trim: '#00ffcc', size: 120, healthMult: 1.6,  gravityFactor: 1, proj: '#ff33bb', minionInterval: 3 }
+            chef:    { name: 'THE CHEF',        accent: '#4466ff', size: 80,  healthMult: 1.0,  gravityFactor: 1, proj: '#ff3300', minionInterval: 5 },
+            inferno: { name: 'THE INFERNO',     accent: '#ff7700', size: 78,  healthMult: 0.9,  gravityFactor: 1, proj: '#ff7700', minionInterval: Infinity },
+            frost:   { name: 'THE FROST GOLEM', accent: '#d6f2ff', size: 104, healthMult: 1.5,  gravityFactor: 1, proj: '#88ddff', minionInterval: Infinity },
+            swarm:   { name: 'THE SWARM QUEEN', accent: '#3ddc84', size: 76,  healthMult: 0.85, gravityFactor: 0, proj: '#a0ff40', minionInterval: 1.6 },
+            volt:    { name: 'THE VOLT',        accent: '#fff480', size: 70,  healthMult: 0.8,  gravityFactor: 1, proj: '#ffee33', minionInterval: Infinity },
+            shadow:  { name: 'THE SHADOW',      accent: '#8b5fcf', size: 84,  healthMult: 1.1,  gravityFactor: 1, proj: '#b060ff', minionInterval: 4 },
+            mega:    { name: 'THE FINAL BEAN',  accent: '#ff00aa', size: 120, healthMult: 1.6,  gravityFactor: 1, proj: '#ff33bb', minionInterval: 3 }
         };
         // Boss for level N*10 uses BOSS_SEQUENCE[N-1]; the level-100 boss is the finale.
         const BOSS_SEQUENCE = ['chef', 'inferno', 'frost', 'swarm', 'volt', 'shadow', 'chef', 'inferno', 'frost', 'mega'];
@@ -3602,16 +3583,16 @@
             }
 
             drawBody(ctx) {
-                switch (this.bossType) {
-                    case 'chef': this.drawChef(ctx); break;
-                    case 'inferno': this.drawInferno(ctx); break;
-                    case 'frost': this.drawFrost(ctx); break;
-                    case 'swarm': this.drawSwarm(ctx); break;
-                    case 'volt': this.drawVolt(ctx); break;
-                    case 'shadow': this.drawShadow(ctx); break;
-                    case 'mega': this.drawMega(ctx); break;
-                    default: this.drawChef(ctx);
-                }
+                const s = this.size;
+                ctx.save();
+                if (this.onGround) drawShadow(0, s / 2, s * .7);
+                ctx.globalAlpha = .3 + .13 * this.phase + .1 * Math.sin(this.angle * 3);
+                drawGlow(0, 0, s, this.config.accent);
+                ctx.globalAlpha = 1;
+                if (this.targetX < this.x) ctx.scale(-1, 1);
+                ctx.rotate(Math.sin(this.angle * 4) * .04);
+                drawSprite(this.bossType, -s * .6, -s * .59, s * 1.2, s * 1.09);
+                ctx.restore();
             }
 
             drawHealthBar(ctx) {
@@ -3622,290 +3603,12 @@
                 ctx.fillStyle = hp > 0.5 ? '#0f0' : (hp > 0.25 ? '#ff0' : '#f00');
                 ctx.fillRect(-s/2 + 2, -s/2 - 28, (s - 4) * hp, 4);
                 ctx.fillStyle = '#fff';
-                ctx.font = 'bold 12px "Courier New"';
+                ctx.font = 'bold 14px system-ui';
+                ctx.shadowColor = '#000';
+                ctx.shadowBlur = 4;
                 ctx.textAlign = 'center';
                 ctx.fillText(this.config.name, 0, -s/2 - 36);
                 ctx.textAlign = 'left';
-            }
-
-            drawChef(ctx) {
-                const s = this.size, c = this.config;
-                // Chef hat
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(0, -s/2 - 15, s/3, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillRect(-s/4, -s/2 - 5, s/2, 10);
-                // Body
-                ctx.fillStyle = c.body;
-                ctx.fillRect(-s/2, -s/2, s, s);
-                ctx.fillStyle = c.accent;
-                ctx.fillRect(-s/3, -s/3, s/1.5, s/1.5);
-                // White apron
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(-s/2.5, 0, s/1.25, s/2);
-                // Eyes
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(-s/4, -s/6, s/6, 0, Math.PI * 2);
-                ctx.arc(s/4, -s/6, s/6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#ff0';
-                ctx.beginPath();
-                ctx.arc(-s/4, -s/6, s/12, 0, Math.PI * 2);
-                ctx.arc(s/4, -s/6, s/12, 0, Math.PI * 2);
-                ctx.fill();
-                // Grin + teeth
-                ctx.strokeStyle = '#000';
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.arc(0, s/6, s/3, 0, Math.PI);
-                ctx.stroke();
-                ctx.fillStyle = '#fff';
-                for (let i = 0; i < 6; i++) {
-                    const tx = -s/3 + i * s/7.5;
-                    ctx.beginPath();
-                    ctx.moveTo(tx, s/6);
-                    ctx.lineTo(tx + 5, s/6 + 10);
-                    ctx.lineTo(tx + 10, s/6);
-                    ctx.fill();
-                }
-                // Cleaver
-                ctx.fillStyle = '#333';
-                const cleaverX = s/2 + 20;
-                ctx.fillRect(cleaverX - 3, 0, 6, 30);
-                ctx.fillStyle = '#999';
-                ctx.beginPath();
-                ctx.rect(cleaverX - 20, -35, 40, 35);
-                ctx.fill();
-                ctx.fillStyle = '#ddd';
-                ctx.fillRect(cleaverX - 15, -30, 5, 25);
-            }
-
-            drawInferno(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                const flick = Math.sin(this.angle * 6) * 3;
-                // Flame spikes
-                ctx.fillStyle = c.accent;
-                for (let i = 0; i < 10; i++) {
-                    const a = i * (Math.PI * 2 / 10);
-                    ctx.beginPath();
-                    ctx.moveTo(Math.cos(a - 0.2) * half * 0.9, Math.sin(a - 0.2) * half * 0.9);
-                    ctx.lineTo(Math.cos(a) * (half + 18 + flick), Math.sin(a) * (half + 18 + flick));
-                    ctx.lineTo(Math.cos(a + 0.2) * half * 0.9, Math.sin(a + 0.2) * half * 0.9);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-                // Core body
-                ctx.fillStyle = c.body;
-                ctx.beginPath();
-                ctx.arc(0, 0, half * 0.9, 0, Math.PI * 2);
-                ctx.fill();
-                // Horns
-                ctx.fillStyle = c.trim;
-                ctx.beginPath();
-                ctx.moveTo(-half*0.5, -half*0.7); ctx.lineTo(-half*0.75, -half*1.25); ctx.lineTo(-half*0.2, -half*0.75); ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(half*0.5, -half*0.7); ctx.lineTo(half*0.75, -half*1.25); ctx.lineTo(half*0.2, -half*0.75); ctx.fill();
-                // Eyes
-                ctx.fillStyle = c.trim;
-                ctx.beginPath();
-                ctx.arc(-s/5, -s/10, s/9, 0, Math.PI * 2);
-                ctx.arc(s/5, -s/10, s/9, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.arc(-s/5, -s/10, s/22, 0, Math.PI * 2);
-                ctx.arc(s/5, -s/10, s/22, 0, Math.PI * 2);
-                ctx.fill();
-                // Jagged mouth
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.moveTo(-s/4, s/6);
-                for (let i = 0; i <= 6; i++) {
-                    const xx = -s/4 + i * (s/2) / 6;
-                    ctx.lineTo(xx, s/6 + (i % 2 ? 12 : 0));
-                }
-                ctx.closePath();
-                ctx.fill();
-            }
-
-            drawFrost(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                // Crystalline body
-                ctx.fillStyle = c.body;
-                ctx.beginPath();
-                ctx.moveTo(-half, half);
-                ctx.lineTo(-half, -half * 0.5);
-                ctx.lineTo(0, -half);
-                ctx.lineTo(half, -half * 0.5);
-                ctx.lineTo(half, half);
-                ctx.closePath();
-                ctx.fill();
-                // Ice shards
-                ctx.fillStyle = c.trim;
-                ctx.beginPath();
-                ctx.moveTo(-half, -half*0.5); ctx.lineTo(-half - 14, -half*1.3); ctx.lineTo(-half + 10, -half*0.7); ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(half, -half*0.5); ctx.lineTo(half + 14, -half*1.3); ctx.lineTo(half - 10, -half*0.7); ctx.fill();
-                // Face plate
-                ctx.fillStyle = c.accent;
-                ctx.globalAlpha = 0.6;
-                ctx.fillRect(-half*0.6, -half*0.4, half*1.2, half*0.9);
-                ctx.globalAlpha = 1;
-                // Eyes
-                ctx.fillStyle = '#0af';
-                ctx.fillRect(-s/4, -s/8, s/8, s/12);
-                ctx.fillRect(s/8, -s/8, s/8, s/12);
-                // Cracks
-                ctx.strokeStyle = c.trim;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(0, -half*0.3); ctx.lineTo(6, 0); ctx.lineTo(-4, half*0.3); ctx.stroke();
-            }
-
-            drawSwarm(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                const flap = Math.sin(this.angle * 8) * 0.3;
-                // Wings
-                ctx.fillStyle = c.accent;
-                ctx.globalAlpha = 0.5;
-                ctx.save(); ctx.rotate(-0.5 + flap);
-                ctx.beginPath(); ctx.ellipse(-half*0.8, 0, half*0.9, half*1.4, 0, 0, Math.PI * 2); ctx.fill();
-                ctx.restore();
-                ctx.save(); ctx.rotate(0.5 - flap);
-                ctx.beginPath(); ctx.ellipse(half*0.8, 0, half*0.9, half*1.4, 0, 0, Math.PI * 2); ctx.fill();
-                ctx.restore();
-                ctx.globalAlpha = 1;
-                // Body + head
-                ctx.fillStyle = c.body;
-                ctx.beginPath(); ctx.ellipse(0, 0, half*0.7, half, 0, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = c.trim;
-                ctx.beginPath(); ctx.arc(0, -half*0.4, half*0.5, 0, Math.PI * 2); ctx.fill();
-                // Crown
-                ctx.fillStyle = '#ffd700';
-                ctx.beginPath();
-                ctx.moveTo(-half*0.4, -half*0.7); ctx.lineTo(-half*0.4, -half*1.1); ctx.lineTo(-half*0.13, -half*0.85);
-                ctx.lineTo(0, -half*1.2); ctx.lineTo(half*0.13, -half*0.85); ctx.lineTo(half*0.4, -half*1.1); ctx.lineTo(half*0.4, -half*0.7);
-                ctx.closePath(); ctx.fill();
-                // Cluster of eyes
-                ctx.fillStyle = '#000';
-                [[-0.25, -0.45], [0.05, -0.5], [-0.05, -0.3], [0.25, -0.4]].forEach(([ex, ey]) => {
-                    ctx.beginPath(); ctx.arc(ex * s, ey * s, s/22, 0, Math.PI * 2); ctx.fill();
-                });
-            }
-
-            drawVolt(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                // Diamond body
-                ctx.fillStyle = c.body;
-                ctx.beginPath();
-                ctx.moveTo(0, -half); ctx.lineTo(half, 0); ctx.lineTo(0, half); ctx.lineTo(-half, 0); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = c.accent;
-                ctx.beginPath();
-                ctx.moveTo(0, -half*0.6); ctx.lineTo(half*0.6, 0); ctx.lineTo(0, half*0.6); ctx.lineTo(-half*0.6, 0); ctx.closePath(); ctx.fill();
-                // Lightning bolt
-                ctx.strokeStyle = c.trim;
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(-half*0.3, -half*0.5); ctx.lineTo(half*0.1, -half*0.1); ctx.lineTo(-half*0.1, 0); ctx.lineTo(half*0.3, half*0.5);
-                ctx.stroke();
-                // Sparks
-                if (Math.sin(this.angle * 10) > 0) {
-                    ctx.strokeStyle = '#fff';
-                    ctx.lineWidth = 2;
-                    for (let i = 0; i < 4; i++) {
-                        const a = this.angle * 3 + i * Math.PI / 2;
-                        ctx.beginPath();
-                        ctx.moveTo(Math.cos(a) * half, Math.sin(a) * half);
-                        ctx.lineTo(Math.cos(a) * (half + 12), Math.sin(a) * (half + 12));
-                        ctx.stroke();
-                    }
-                }
-                // Eyes
-                ctx.fillStyle = c.trim;
-                ctx.beginPath();
-                ctx.arc(-s/8, -s/16, s/16, 0, Math.PI * 2);
-                ctx.arc(s/8, -s/16, s/16, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            drawShadow(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                // Aura
-                ctx.fillStyle = c.accent;
-                ctx.globalAlpha = 0.25;
-                ctx.beginPath(); ctx.arc(0, 0, half*1.2, 0, Math.PI * 2); ctx.fill();
-                ctx.globalAlpha = 0.9;
-                // Ghost body with wavy bottom
-                ctx.fillStyle = c.body;
-                ctx.beginPath();
-                ctx.arc(0, -half*0.2, half*0.9, Math.PI, 0);
-                const waves = 4;
-                for (let i = 0; i <= waves; i++) {
-                    const xx = half*0.9 - i * (half*1.8 / waves);
-                    const yy = half + (i % 2 ? -10 : 0);
-                    ctx.lineTo(xx, yy);
-                }
-                ctx.closePath();
-                ctx.fill();
-                ctx.globalAlpha = 1;
-                // Glowing eyes
-                ctx.fillStyle = c.trim;
-                ctx.beginPath();
-                ctx.arc(-s/5, -s/6, s/10, 0, Math.PI * 2);
-                ctx.arc(s/5, -s/6, s/10, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(-s/5, -s/6, s/26, 0, Math.PI * 2);
-                ctx.arc(s/5, -s/6, s/26, 0, Math.PI * 2);
-                ctx.fill();
-                // Mouth
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.ellipse(0, s/12, s/10, s/8, 0, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            drawMega(ctx) {
-                const s = this.size, c = this.config, half = s/2;
-                // Neon aura ring (rotates through hues)
-                const hue = (this.angle * 60) % 360;
-                ctx.strokeStyle = `hsl(${hue}, 100%, 60%)`;
-                ctx.lineWidth = 6;
-                ctx.beginPath(); ctx.arc(0, 0, half + 10, 0, Math.PI * 2); ctx.stroke();
-                // Body
-                ctx.fillStyle = c.body;
-                ctx.beginPath(); ctx.arc(0, 0, half, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = c.accent;
-                ctx.beginPath(); ctx.arc(0, 0, half*0.55, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = c.trim;
-                ctx.beginPath(); ctx.arc(0, 0, half*0.28, 0, Math.PI * 2); ctx.fill();
-                // Crown
-                ctx.fillStyle = '#ffd700';
-                ctx.beginPath();
-                ctx.moveTo(-half*0.7, -half*0.75); ctx.lineTo(-half*0.7, -half*1.25); ctx.lineTo(-half*0.3, -half*0.95);
-                ctx.lineTo(0, -half*1.4); ctx.lineTo(half*0.3, -half*0.95); ctx.lineTo(half*0.7, -half*1.25); ctx.lineTo(half*0.7, -half*0.75);
-                ctx.closePath(); ctx.fill();
-                // Three eyes
-                ctx.fillStyle = '#fff';
-                [[-0.28, -0.05], [0.28, -0.05], [0, 0.18]].forEach(([ex, ey]) => {
-                    ctx.beginPath(); ctx.arc(ex * s, ey * s, s/12, 0, Math.PI * 2); ctx.fill();
-                });
-                ctx.fillStyle = '#000';
-                [[-0.28, -0.05], [0.28, -0.05], [0, 0.18]].forEach(([ex, ey]) => {
-                    ctx.beginPath(); ctx.arc(ex * s, ey * s, s/26, 0, Math.PI * 2); ctx.fill();
-                });
-            }
-
-            takeDamage(amount) {
-                this.health -= amount;
-                if (this.health <= 0) {
-                    this.health = 0;
-                    return true; // Boss defeated
-                }
-                return false;
             }
 
             checkCollision(obj) {
@@ -3989,6 +3692,9 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (gameState === 'START' && (document.querySelector('dialog[open]') ||
+                e.key === 'Tab' || e.key === 'Shift' || e.target.closest('button'))) return;
+
             // Talk mode captures all typing for the speech bubble (before gameplay keys).
             if (talking) {
                 if (e.key === 'Enter') {
@@ -4187,7 +3893,7 @@
         // Clicking empty space on the start screen starts a game. Button clicks are skipped:
         // a button that returns to the start screen would otherwise bubble here and start one.
         document.addEventListener('click', (e) => {
-            if (e.target.closest('button')) return;
+            if (e.target.closest('button, dialog')) return;
             if (gameState === 'START') {
                 startGame();
             }
@@ -4259,7 +3965,6 @@
 
             document.getElementById('startScreen').classList.add('hidden');
             document.getElementById('ui').style.display = '';
-            document.getElementById('bossWarning').classList.add('hidden');
 
             gameState = 'PLAYING';
             paused = false;
@@ -4296,9 +4001,6 @@
             });
 
             level = generateLevel(currentLevel);
-            if (boss) {
-                document.getElementById('bossWarning').textContent = '⚠️ ' + boss.config.name + ' ⚠️';
-            }
             particles = [];
             projectiles = [];
             bossProjectiles = [];
@@ -4343,7 +4045,6 @@
             enemyProjectiles = [];
             levelStartTime = gameTime;
 
-            document.getElementById('bossWarning').classList.add('hidden');
 
             // Show/hide P2 UI
             updatePlayerUIVisibility();
@@ -4372,18 +4073,6 @@
                 document.getElementById('gameOverTitle').textContent = 'YOU WIN!';
                 showGameOver();
                 return;
-            }
-
-            // Show warnings for special levels
-            if (currentLevel % 10 === 0) {
-                document.getElementById('bossWarning').classList.remove('hidden');
-                document.getElementById('miniGameWarning').classList.add('hidden');
-            } else if (currentLevel % 5 === 0) {
-                document.getElementById('miniGameWarning').classList.remove('hidden');
-                document.getElementById('bossWarning').classList.add('hidden');
-            } else {
-                document.getElementById('bossWarning').classList.add('hidden');
-                document.getElementById('miniGameWarning').classList.add('hidden');
             }
 
             boss = null;
@@ -4428,9 +4117,6 @@
             });
 
             level = generateLevel(currentLevel);
-            if (boss) {
-                document.getElementById('bossWarning').textContent = '⚠️ ' + boss.config.name + ' ⚠️';
-            }
             particles = [];
             projectiles = [];
             bossProjectiles = [];
@@ -4519,6 +4205,12 @@
         }
 
         function updateUI() {
+            // Derive banners from the loaded world so resume and retry match normal transitions.
+            const bossWarning = document.getElementById('bossWarning');
+            bossWarning.classList.toggle('hidden', !boss);
+            if (boss) bossWarning.textContent = '⚠️ ' + boss.config.name + ' ⚠️';
+            document.getElementById('miniGameWarning').classList.toggle('hidden', !level?.isMiniGame);
+
             document.querySelectorAll('.campaign-stat').forEach(el => {
                 el.style.display = playingDuel ? 'none' : '';
             });
@@ -5170,213 +4862,125 @@
             });
         }
 
-        // Draws the entire world (platforms, items, enemies, players, particles) using the
-        // global cameraX as the horizontal camera. Called once full-screen, or once per
-        // viewport when the screen is split.
-        function drawWorld() {
-            // Draw platforms with lit, extruded shading (top face + highlight + shaded underside)
-            level.platforms.forEach(p => {
-                const sx = p.x - cameraX;
-                if (sx > WIDTH || sx + p.width < 0) return; // off-screen cull
+        // Source rectangles follow the silhouettes, which vary in size within the atlas.
+        const forestSprites = {
+            normal: [0, 68, 309, 208], fast: [316, 90, 310, 199],
+            tank: [627, 45, 319, 245], flyer: [947, 6, 307, 302],
+            jumper: [0, 332, 308, 252], shooter: [309, 326, 319, 281],
+            ally: [630, 327, 313, 275], can: [997, 313, 208, 303],
+            chef: [4, 616, 308, 310], inferno: [312, 627, 311, 280],
+            frost: [624, 650, 313, 270], swarm: [937, 625, 317, 296],
+            volt: [7, 942, 303, 302], shadow: [310, 967, 309, 274],
+            mega: [619, 929, 333, 314], coin: [956, 947, 287, 296]
+        };
+        const atlas = new Image();
+        const branch = new Image();
+        atlas.src = 'forest/creatures.webp';
+        branch.src = 'forest/log.webp';
 
-                const grad = ctx.createLinearGradient(0, p.y, 0, p.y + p.height);
-                grad.addColorStop(0, '#8a6a3f');   // lit top
-                grad.addColorStop(0.5, '#6b4a25');  // mid
-                grad.addColorStop(1, '#4a3218');    // shaded bottom
-                ctx.fillStyle = grad;
-                ctx.fillRect(sx, p.y, p.width, p.height);
+        function drawSprite(name, x, y, width, height) {
+            ctx.drawImage(atlas, ...forestSprites[name], x, y, width, height);
+        }
 
-                // Bright top edge (light catching the surface)
-                ctx.fillStyle = 'rgba(255, 231, 186, 0.55)';
-                ctx.fillRect(sx, p.y, p.width, 3);
+        function drawGlow(x, y, radius, color) {
+            const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            glow.addColorStop(0, color);
+            glow.addColorStop(1, color + '00');
+            ctx.fillStyle = glow;
+            ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
 
-                // Dark underside line for depth
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-                ctx.fillRect(sx, p.y + p.height - 2, p.width, 2);
-            });
+        function drawShadow(x, y, width) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(1, .22);
+            drawGlow(0, 0, width, '#090700');
+            ctx.restore();
+        }
 
-            // Draw collectibles
-            level.collectibles.forEach(c => {
-                const screenX = c.x - cameraX;
-                ctx.fillStyle = '#ffd700';
-                ctx.fillRect(screenX - 10, c.y - 15, 20, 30);
-                ctx.fillStyle = '#ffed4e';
-                ctx.fillRect(screenX - 10, c.y - 15, 20, 6);
-            });
+        function drawPlatform(p, camera) {
+            const left = p.x - camera;
+            if (left > WIDTH || left + p.width < 0) return;
+            // Repeat the bark at a consistent scale on long runs. Short ledges use
+            // different sections of the log so the same mushrooms don't line up.
+            const scale = p.height / 112;
+            const tiles = Math.ceil(p.width / (2090 * scale));
+            const width = p.width / tiles;
+            const sourceWidth = Math.min(2090, Math.round(width / scale));
+            const offset = 40 + Math.floor(Math.abs(Math.sin(p.x + p.y)) * (2090 - sourceWidth));
+            for (let i = Math.max(0, Math.floor(-left / width)); i < tiles; i++) {
+                const x = left + i * width;
+                if (x > WIDTH) break;
+                ctx.drawImage(branch, offset, 240, sourceWidth, 260,
+                    x, p.y - 54 * scale, width + (i + 1 < tiles ? 1 : 0), 260 * scale);
+            }
+        }
 
-            // Draw power-ups
-            level.powerupItems.forEach(p => {
-                const screenX = p.x - cameraX;
+        function drawCoin(coin, camera) {
+            const x = coin.x - camera;
+            if (x < -30 || x > WIDTH + 30) return;
+            const phase = coin.x + gameTime / 450;
+            const width = 9 + 21 * Math.abs(Math.cos(phase));
+            drawGlow(x, coin.y, 26, '#ffbb23');
+            drawSprite('coin', x - width / 2, coin.y - 15, width, 30);
+            drawGlow(x - width * .21, coin.y - 9, 2 + Math.max(0, Math.cos(phase)) * 4, '#fffffa');
+        }
 
-                if (p.isMega) {
-                    // Mega powerup - huge and pulsing
-                    const pulse = Math.sin(gameTime / 150) * 0.3 + 1.3;
-                    const rotation = gameTime / 500;
-
-                    ctx.save();
-                    ctx.translate(screenX, p.y);
-                    ctx.rotate(rotation);
-                    ctx.scale(pulse, pulse);
-
-                    // Rainbow glow
-                    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 50);
-                    const hue = (gameTime / 10) % 360;
-                    gradient.addColorStop(0, `hsl(${hue}, 100%, 70%)`);
-                    gradient.addColorStop(0.5, `hsl(${(hue + 60) % 360}, 100%, 60%)`);
-                    gradient.addColorStop(1, `hsl(${(hue + 120) % 360}, 100%, 50%)`);
-                    ctx.fillStyle = gradient;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, 40, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Star shape
-                    ctx.fillStyle = '#fff';
-                    ctx.beginPath();
-                    for (let i = 0; i < 5; i++) {
-                        const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
-                        const x = Math.cos(angle) * 25;
-                        const y = Math.sin(angle) * 25;
-                        if (i === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    }
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.font = 'bold 30px Arial';
-                    ctx.fillStyle = '#000';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('⭐', 0, 10);
-
-                    ctx.restore();
-                } else {
-                    // Normal powerups
-                    const icons = {
-                        speed: '⚡',
-                        doubleJump: '🦘',
-                        shield: '🛡️',
-                        rapidFire: '🔥',
-                        zeroGravity: '🎈',
-                        bigBoy: '💪',
-                        enemySleep: '💤',
-                        invincibility: '✨',
-                        magnet: '🧲'
-                    };
-                    ctx.font = '30px Arial';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(icons[p.type] || '❓', screenX, p.y + 10);
-                }
-            });
-
-            // Draw health pickups
-            level.healthPickups.forEach(h => {
-                const screenX = h.x - cameraX;
-                const pulse = Math.sin(gameTime / 200) * 0.2 + 1;
-
-                // Heart shape
-                ctx.fillStyle = '#ff1744';
-                ctx.save();
-                ctx.translate(screenX, h.y);
-                ctx.scale(pulse, pulse);
-
-                ctx.beginPath();
-                ctx.moveTo(0, 5);
-                ctx.bezierCurveTo(-7, -3, -12, 0, -12, 7);
-                ctx.bezierCurveTo(-12, 12, -7, 15, 0, 20);
-                ctx.bezierCurveTo(7, 15, 12, 12, 12, 7);
-                ctx.bezierCurveTo(12, 0, 7, -3, 0, 5);
-                ctx.fill();
-
-                // Heart shine
-                ctx.fillStyle = '#ff6b9d';
-                ctx.beginPath();
-                ctx.arc(-4, 3, 4, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.restore();
-            });
-
-            // Draw goal - Green Bean Can (only for non-boss levels)
-            if (level.goal) {
-                const goalX = level.goal.x - cameraX;
-                const canWidth = level.goal.width;
-                const canHeight = level.goal.height;
-                const bobAmount = Math.sin(gameTime / 400) * 5;
-                const canY = level.goal.y + bobAmount;
-
-            // Can body - metallic silver/gray
-            const gradient = ctx.createLinearGradient(goalX, canY, goalX + canWidth, canY);
-            gradient.addColorStop(0, '#c0c0c0');
-            gradient.addColorStop(0.5, '#e8e8e8');
-            gradient.addColorStop(1, '#a0a0a0');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(goalX, canY, canWidth, canHeight);
-
-            // Can rim (top)
-            ctx.fillStyle = '#888';
-            ctx.fillRect(goalX, canY, canWidth, 8);
-            ctx.fillStyle = '#aaa';
-            ctx.fillRect(goalX, canY + 2, canWidth, 3);
-
-            // Can rim (bottom)
-            ctx.fillStyle = '#888';
-            ctx.fillRect(goalX, canY + canHeight - 8, canWidth, 8);
-
-            // Label background - white
-            const labelY = canY + 30;
-            const labelHeight = 80;
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(goalX + 5, labelY, canWidth - 10, labelHeight);
-
-            // Label border - green
-            ctx.strokeStyle = '#2d5016';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(goalX + 5, labelY, canWidth - 10, labelHeight);
-
-            // "GREEN BEANS" text
-            ctx.font = 'bold 16px Arial';
-            ctx.fillStyle = '#2d5016';
+        function drawGoal(goal, camera) {
+            const x = goal.x - camera;
+            if (x > WIDTH || x + goal.width < 0) return;
+            const y = goal.y + Math.sin(gameTime / 400) * 5;
+            ctx.save();
+            drawGlow(x + goal.width / 2, y + goal.height / 2, goal.height, '#eaff83');
+            drawSprite('can', x, y, goal.width, goal.height);
             ctx.textAlign = 'center';
-            ctx.fillText('GREEN', goalX + canWidth/2, labelY + 25);
-            ctx.fillText('BEANS', goalX + canWidth/2, labelY + 45);
+            ctx.fillStyle = '#fff5c0';
+            ctx.font = 'bold 17px system-ui';
+            ctx.shadowColor = '#001800';
+            ctx.shadowBlur = 5;
+            ctx.fillText('Jump in!', x + goal.width / 2, y - 10);
+            ctx.restore();
+        }
 
-            // Draw some green bean icons on the label
-            ctx.fillStyle = '#6fb33f';
-            for (let i = 0; i < 3; i++) {
-                const beanX = goalX + 20 + i * 22;
-                const beanY = labelY + 58;
-                ctx.fillRect(beanX, beanY, 8, 16);
-                ctx.fillStyle = '#2d5016';
-                ctx.fillRect(beanX, beanY, 8, 3);
-                ctx.fillStyle = '#6fb33f';
-            }
+        function drawPickup(item, camera) {
+            const x = item.x - camera;
+            if (x < -60 || x > WIDTH + 60) return;
+            const y = item.y;
+            const radius = (item.isMega ? 44 : 21) + Math.sin(gameTime / 300) * 1.5;
+            ctx.save();
+            const glass = ctx.createRadialGradient(x - radius * .3, y - radius * .4, 0, x, y, radius);
+            glass.addColorStop(0, '#fffbe9');
+            glass.addColorStop(.35, '#a4eadbb3');
+            glass.addColorStop(.86, '#073534cc');
+            glass.addColorStop(1, '#ffea9b');
+            ctx.fillStyle = glass;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = (item.isMega ? 50 : 24) + 'px system-ui';
+            ctx.fillText(item.isMega ? '⭐' : POWERUP_ICONS[item.type], x, y + 1);
+            drawGlow(x - radius * .5, y - radius * .63, 5, '#ffffff');
+            ctx.restore();
+        }
 
-            // "JUMP IN!" text below label
-            ctx.font = 'bold 12px Arial';
-            ctx.fillStyle = '#ffd700';
-            ctx.fillText('JUMP IN!', goalX + canWidth/2, labelY + labelHeight + 20);
+        function drawShot(p, color) {
+            const x = p.x - cameraX;
+            drawGlow(x, p.y, p.size * 2.6, color);
+            drawGlow(x, p.y, p.size, '#ffffff');
+        }
 
-            // Glow effect around can
-            const glowPhase = Math.sin(gameTime / 300) * 0.3 + 0.7;
-            ctx.strokeStyle = `rgba(0, 255, 0, ${glowPhase})`;
-            ctx.lineWidth = 4;
-            ctx.strokeRect(goalX - 3, canY - 3, canWidth + 6, canHeight + 6);
+        function drawTerrain(world, camera) {
+            world.platforms.forEach(p => drawPlatform(p, camera));
+            world.collectibles.forEach(c => drawCoin(c, camera));
+            world.powerupItems.forEach(p => drawPickup(p, camera));
+            world.healthPickups.forEach(h => drawPickup({ x: h.x, y: h.y, type: 'health' }, camera));
+            if (world.goal) drawGoal(world.goal, camera);
+        }
 
-            // Sparkle particles around can
-            for (let i = 0; i < 4; i++) {
-                const angle = (gameTime / 800 + i * Math.PI / 2) % (Math.PI * 2);
-                const dist = 70 + Math.sin(gameTime / 300 + i) * 10;
-                const sparkleX = goalX + canWidth / 2 + Math.cos(angle) * dist;
-                const sparkleY = canY + canHeight / 2 + Math.sin(angle) * dist;
-                const sparkleSize = 3 + Math.sin(gameTime / 200 + i * 1.5) * 2;
-
-                ctx.fillStyle = `rgba(255, 215, 0, ${0.6 + Math.sin(gameTime / 150 + i) * 0.4})`;
-                ctx.beginPath();
-                ctx.arc(sparkleX, sparkleY, sparkleSize, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-                ctx.textAlign = 'left';
-            }
+        function drawWorld() {
+            drawTerrain(level, cameraX);
 
             // Draw boss (if boss level)
             if (boss) {
@@ -5389,34 +4993,9 @@
             // Draw ally minions
             allies.forEach(a => a.draw(ctx, cameraX));
 
-            // Draw projectiles with glow
             projectiles.forEach(p => {
                 const screenX = p.x - cameraX;
-
-                // Outer glow
-                ctx.fillStyle = 'rgba(255, 255, 0, 0.3)';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 1.8, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Middle glow
-                ctx.fillStyle = 'rgba(255, 200, 0, 0.6)';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 1.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Core
-                ctx.fillStyle = '#ff0';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Bright center
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 0.4, 0, Math.PI * 2);
-                ctx.fill();
-
+                drawShot(p, '#ffb71a');
                 // In a duel, ring each shot in its shooter's color
                 if (playingDuel) {
                     ctx.strokeStyle = PLAYER_BEAN_COLORS[p.ownerIndex].highlight;
@@ -5427,67 +5006,8 @@
                 }
             });
 
-            // Draw boss projectiles with a glow tinted to the boss's color
-            bossProjectiles.forEach(p => {
-                const screenX = p.x - cameraX;
-                const color = p.color || '#ff3300';
-
-                ctx.save();
-                // Outer glow
-                ctx.globalAlpha = 0.35;
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Middle glow
-                ctx.globalAlpha = 0.7;
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 1.3, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Core
-                ctx.globalAlpha = 1;
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Bright center
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 0.4, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            });
-
-            // Draw enemy projectiles with cyan glow
-            enemyProjectiles.forEach(p => {
-                const screenX = p.x - cameraX;
-
-                // Outer glow
-                ctx.fillStyle = 'rgba(0, 255, 255, 0.3)';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 1.8, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Middle glow
-                ctx.fillStyle = 'rgba(0, 200, 255, 0.6)';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 1.2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Core
-                ctx.fillStyle = '#0ff';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Bright center
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(screenX, p.y, p.size * 0.4, 0, Math.PI * 2);
-                ctx.fill();
-            });
+            bossProjectiles.forEach(p => drawShot(p, p.color));
+            enemyProjectiles.forEach(p => drawShot(p, '#30eaff'));
 
             // Draw all players
             players.forEach(p => {
@@ -5747,8 +5267,6 @@
             ['startScreen', 'levelComplete', 'gameOver', 'customComplete', 'duelOver'].forEach(id =>
                 document.getElementById(id).classList.add('hidden'));
             document.getElementById('ui').style.display = '';
-            document.getElementById('bossWarning').classList.add('hidden');
-            document.getElementById('miniGameWarning').classList.add('hidden');
 
             gameState = 'PLAYING';
             paused = false;
@@ -5996,16 +5514,9 @@
         const EDITOR_GRID = 40;
         const EDITOR_STORAGE_KEY = 'greenbeanCustomLevel';
 
-        const EDITOR_ENEMY_COLORS = {
-            normal: '#e74c3c',
-            fast: '#e67e22',
-            tank: '#95a5a6',
-            flyer: '#2ecc71',
-            jumper: '#e84393',
-            shooter: '#00bcd4'
-        };
         const EDITOR_ENEMY_SIZES = { tank: 70, fast: 35 };
-        const EDITOR_POWERUP_ICONS = {
+        const POWERUP_ICONS = {
+            health: '❤️',
             speed: '⚡', doubleJump: '🦘', shield: '🛡️', rapidFire: '🔥',
             zeroGravity: '🎈', bigBoy: '💪', enemySleep: '💤', invincibility: '✨', magnet: '🧲'
         };
@@ -6151,8 +5662,6 @@
             ['editorScreen', 'startScreen', 'levelComplete', 'gameOver', 'customComplete'].forEach(id =>
                 document.getElementById(id).classList.add('hidden'));
             document.getElementById('ui').style.display = '';
-            document.getElementById('bossWarning').classList.add('hidden');
-            document.getElementById('miniGameWarning').classList.add('hidden');
 
             gameState = 'PLAYING';
             paused = false;
@@ -6289,7 +5798,7 @@
             ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
             // Grid
-            ctx.strokeStyle = 'rgba(0, 255, 0, 0.08)';
+            ctx.strokeStyle = 'rgba(255, 255, 224, 0.22)';
             ctx.lineWidth = 1;
             ctx.beginPath();
             const off = editorCameraX % EDITOR_GRID;
@@ -6312,67 +5821,13 @@
                 ctx.setLineDash([]);
             }
 
-            // Platforms
-            editorLevel.platforms.forEach(p => {
-                const sx = p.x - editorCameraX;
-                ctx.fillStyle = p.ground ? '#3d2a14' : '#654321';
-                ctx.fillRect(sx, p.y, p.width, p.height);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(sx, p.y, p.width, p.height);
-            });
-
-            // Collectibles
-            editorLevel.collectibles.forEach(c => {
-                const sx = c.x - editorCameraX;
-                ctx.fillStyle = '#ffd700';
-                ctx.fillRect(sx - 10, c.y - 15, 20, 30);
-                ctx.fillStyle = '#ffed4e';
-                ctx.fillRect(sx - 10, c.y - 15, 20, 6);
-            });
-
+            drawTerrain(editorLevel, editorCameraX);
             ctx.textAlign = 'center';
-
-            // Power-ups
-            editorLevel.powerupItems.forEach(p => {
-                ctx.font = '30px Arial';
-                ctx.fillText(EDITOR_POWERUP_ICONS[p.type] || '❓', p.x - editorCameraX, p.y + 10);
-            });
-
-            // Health pickups
-            editorLevel.healthPickups.forEach(h => {
-                ctx.font = '26px Arial';
-                ctx.fillText('❤️', h.x - editorCameraX, h.y + 10);
-            });
-
-            // Enemies
             editorLevel.enemies.forEach(en => {
-                const sx = en.x - editorCameraX;
+                const x = en.x - editorCameraX;
                 const size = EDITOR_ENEMY_SIZES[en.enemyType] || 50;
-                const half = size / 2;
-                ctx.fillStyle = EDITOR_ENEMY_COLORS[en.enemyType] || '#e74c3c';
-                ctx.fillRect(sx - half, en.y - half, size, size);
-                ctx.strokeStyle = '#000';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(sx - half, en.y - half, size, size);
-                ctx.fillStyle = '#fff';
-                ctx.font = 'bold 12px Courier New';
-                ctx.fillText(en.enemyType.charAt(0).toUpperCase(), sx, en.y - half - 5);
+                drawSprite(en.enemyType, x - size * .57, en.y - size * .45, size * 1.14, size * .95);
             });
-
-            // Goal
-            if (editorLevel.goal) {
-                const g = editorLevel.goal;
-                const sx = g.x - editorCameraX;
-                ctx.fillStyle = '#8bc34a';
-                ctx.fillRect(sx, g.y, g.width, g.height);
-                ctx.strokeStyle = '#33691e';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(sx, g.y, g.width, g.height);
-                ctx.fillStyle = '#fff';
-                ctx.font = 'bold 16px Courier New';
-                ctx.fillText('GOAL', sx + g.width / 2, g.y + g.height / 2 + 5);
-            }
 
             // Start marker
             const s = editorLevel.start;
@@ -6856,8 +6311,8 @@
 
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillStyle = PLAYER_BEAN_COLORS[beanEditorPlayerIndex].highlight;
-            ctx.font = 'bold 22px "Courier New", monospace';
+            ctx.fillStyle = '#fff3c5';
+            ctx.font = 'bold 22px system-ui';
             ctx.fillText(editedPlayerName().toUpperCase() + "'S BEAN", BEAN_EDITOR_GRID_LEFT + gridWidth / 2, BEAN_EDITOR_GRID_TOP - 25);
 
             // Art pixels, with a checkerboard showing through see-through ones.
@@ -6895,7 +6350,7 @@
             }
             ctx.stroke();
 
-            ctx.strokeStyle = '#0f0';
+            ctx.strokeStyle = '#ffedaa';
             ctx.lineWidth = 2;
             ctx.strokeRect(BEAN_EDITOR_GRID_LEFT - 1, BEAN_EDITOR_GRID_TOP - 1, gridWidth + 2, gridHeight + 2);
 
@@ -6936,8 +6391,7 @@
                 const feet = beanFeet(preview.size, bodyWidth, ledgeY, previewWalkPhase, 1, 0);
                 const stepBounce = -Math.abs(Math.cos(previewWalkPhase)) * preview.size * 0.05;
                 const topY = ledgeY - preview.size * BEAN_FOOT_RADIUS_RATIO - bodyHeight + stepBounce;
-                ctx.fillStyle = '#654321';
-                ctx.fillRect(preview.centerX - 80, ledgeY, 160, PLATFORM_HEIGHT);
+                drawPlatform({ x: preview.centerX - 80, y: ledgeY, width: 160, height: PLATFORM_HEIGHT }, 0);
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
                 ctx.beginPath();
                 ctx.ellipse(preview.centerX, ledgeY, bodyWidth * 0.9, 5, 0, 0, Math.PI * 2);
@@ -6945,18 +6399,18 @@
                 ctx.save();
                 ctx.translate(preview.centerX, 0);
                 drawBeanDesign(ctx, beanEditorPlayerIndex, topY, bodyWidth, bodyHeight);
-                drawBeanFeet(ctx, feet, beanEditorPlayerIndex);
+                drawBeanFeet(ctx, feet);
                 ctx.restore();
                 // Label sits on the ledge itself, clear of the hint line at the bottom.
-                ctx.fillStyle = '#0f0';
-                ctx.font = 'bold 14px "Courier New", monospace';
+                ctx.fillStyle = '#ffedaa';
+                ctx.font = 'bold 14px system-ui';
                 ctx.fillText(preview.label, preview.centerX, ledgeY + PLATFORM_HEIGHT / 2 + 1);
             }
 
             // Current color chip
             ctx.textAlign = 'left';
-            ctx.fillStyle = '#0f0';
-            ctx.font = 'bold 18px "Courier New", monospace';
+            ctx.fillStyle = '#ffedaa';
+            ctx.font = 'bold 18px system-ui';
             ctx.fillText('COLOR', 620, BEAN_EDITOR_GRID_TOP + 10);
             ctx.fillStyle = beanEditorColor;
             ctx.fillRect(700, BEAN_EDITOR_GRID_TOP - 6, 32, 32);
@@ -6988,38 +6442,14 @@
             if (wearsBeanDesign) {
                 drawBeanDesign(ctx, playerIndex, topY, bodyWidth, bodyHeight);
             } else {
-                ctx.fillStyle = PLAYER_BEAN_COLORS[playerIndex].body;
-                ctx.fillRect(-bodyWidth / 2, topY, bodyWidth, bodyHeight);
-
-                const lightGrad = ctx.createLinearGradient(0, topY, 0, topY + bodyHeight);
-                lightGrad.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
-                lightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0)');
-                lightGrad.addColorStop(0.7, 'rgba(0, 0, 0, 0)');
-                lightGrad.addColorStop(1, 'rgba(0, 0, 0, 0.38)');
-                ctx.fillStyle = lightGrad;
-                ctx.fillRect(-bodyWidth / 2, topY, bodyWidth, bodyHeight);
-
-                ctx.fillStyle = PLAYER_BEAN_COLORS[playerIndex].highlight;
-                ctx.fillRect(-bodyWidth / 2, topY, bodyWidth, size * 0.3);
+                drawPod(ctx, playerIndex, geo);
             }
 
-            drawBeanFeet(ctx, feet, playerIndex);
+            drawBeanFeet(ctx, feet);
             drawClothingLayer(ctx, 'body', geo);
             drawClothingLayer(ctx, 'head', geo);
 
-            if (!wearsBeanDesign) {
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(-8, eyeY, 5, 0, Math.PI * 2);
-                ctx.arc(8, eyeY, 5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#000';
-                ctx.beginPath();
-                ctx.arc(-8, eyeY, 2, 0, Math.PI * 2);
-                ctx.arc(8, eyeY, 2, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
+            if (!wearsBeanDesign) drawBeanFace(ctx, geo, false);
             drawClothingLayer(ctx, 'face', geo);
         }
 
@@ -7034,18 +6464,18 @@
 
             // Panel
             const panelX = cx - 320, panelY = 50, panelW = 640, panelH = 700;
-            ctx.fillStyle = 'rgba(16, 22, 16, 0.94)';
+            ctx.fillStyle = 'rgba(7, 30, 22, 0.95)';
             ctx.strokeStyle = 'rgba(111, 179, 63, 0.7)';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.rect(panelX, panelY, panelW, panelH);
+            ctx.roundRect(panelX, panelY, panelW, panelH, 24);
             ctx.fill();
             ctx.stroke();
 
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillStyle = '#fff';
-            ctx.font = 'bold 48px Arial';
+            ctx.font = 'bold 48px Georgia';
             ctx.fillText('PAUSED', cx, panelY + 56);
             ctx.fillStyle = '#8fe0c0';
             ctx.font = 'bold 22px Arial';
@@ -7103,26 +6533,26 @@
             ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
             const panelX = cx - 320, panelY = 70, panelW = 640, panelH = 660;
-            ctx.fillStyle = 'rgba(16, 22, 16, 0.94)';
+            ctx.fillStyle = 'rgba(7, 30, 22, 0.95)';
             ctx.strokeStyle = 'rgba(255, 215, 0, 0.7)';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.rect(panelX, panelY, panelW, panelH);
+            ctx.roundRect(panelX, panelY, panelW, panelH, 24);
             ctx.fill();
             ctx.stroke();
 
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillStyle = '#fff';
-            ctx.font = 'bold 44px Arial';
+            ctx.font = 'bold 44px Georgia';
             ctx.fillText('SHOP', cx, panelY + 44);
             ctx.fillStyle = '#ffd700';
             ctx.font = 'bold 22px Arial';
             ctx.fillText('🪙 ' + coins + ' coins   ·   Minions: ' + allies.length, cx, panelY + 84);
 
-            // One compact row per item
+            // Leave room below the list for the description, purchase message and keys.
             const firstRowY = panelY + 120;
-            const rowH = 50;
+            const rowH = (panelY + panelH - 110 - firstRowY) / SHOP_ITEMS.length;
             for (let i = 0; i < SHOP_ITEMS.length; i++) {
                 const item = SHOP_ITEMS[i];
                 const rowTop = firstRowY + i * rowH;
@@ -7140,21 +6570,10 @@
                     ctx.stroke();
                 }
 
-                // Icon: drones draw a colored eye, other items use their emoji
                 const iconX = panelX + 52;
                 if (item.type === 'drone') {
-                    ctx.fillStyle = item.color;
-                    ctx.beginPath();
-                    ctx.arc(iconX, midY, 15, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#fff';
-                    ctx.beginPath();
-                    ctx.arc(iconX + 3, midY - 2, 4, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#000';
-                    ctx.beginPath();
-                    ctx.arc(iconX + 4, midY - 2, 2, 0, Math.PI * 2);
-                    ctx.fill();
+                    drawGlow(iconX, midY, 21, item.color);
+                    drawSprite('ally', iconX - 17, midY - 15, 34, 30);
                 } else {
                     ctx.textAlign = 'center';
                     ctx.font = '26px Arial';
@@ -7196,24 +6615,34 @@
             const dt = Math.min((now - lastTime) / 1000, 0.1);
             lastTime = now;
 
-            renderBackground();
-
             if (gameState === 'PLAYING') {
                 if (!paused && !shopOpen && !talking) updateGame(dt);
+                document.getElementById('ui').style.visibility = paused || shopOpen ? 'hidden' : '';
+                renderBackground();
                 renderGame();
                 if (paused) drawPauseOverlay();
                 else if (shopOpen) drawShopOverlay();
             } else if (gameState === 'EDITOR') {
+                renderBackground();
                 renderEditor();
             } else if (gameState === 'BEAN_EDITOR') {
+                ctx.save();
                 renderBeanEditor();
+                ctx.restore();
             }
 
             requestAnimationFrame(gameLoop);
         }
 
         // Initialize
-        initShaders();
+        // Graphics resources become invalid when the browser suspends the context.
+        bgCanvas.addEventListener('webglcontextlost', event => {
+            event.preventDefault();
+            shaderProgram = null;
+            bgCanvas.classList.remove('animated');
+        });
+        bgCanvas.addEventListener('webglcontextrestored', initializeLighting);
+        initializeLighting();
         document.getElementById('highScore').textContent = highScore;
         refreshContinueButton();
 
@@ -7223,7 +6652,13 @@
         document.getElementById('hearts2').style.display = 'none';
         document.getElementById('powerups2').style.display = 'none';
 
-        gameLoop();
+        Promise.all([atlas.decode(), branch.decode()]).then(gameLoop, error => {
+            console.error('Forest art failed to load', error);
+            const notice = document.createElement('div');
+            notice.style.cssText = 'position:fixed;inset:0;z-index:10;background:#071c13;display:grid;place-items:center';
+            notice.textContent = 'The forest artwork could not load. Check your connection and reload the page.';
+            document.body.append(notice);
+        });
     </script>
 </body>
 </html>
